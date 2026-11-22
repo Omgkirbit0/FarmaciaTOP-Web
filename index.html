@@ -135,6 +135,20 @@ section{padding:80px 0}
 .pasos b{background:#fff;color:var(--rojo);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
 
 /* Novedades */
+.aviso-especial{background:linear-gradient(90deg,#f5b400,#ffd34d);color:var(--texto);font-weight:700;text-align:center;padding:9px 16px;font-size:.95rem}
+.aviso-especial a{text-decoration:underline}
+.horario-lista li.especial span:last-child{color:var(--rojo);font-weight:800}
+.horario-lista li small{display:block;font-size:.75rem;color:var(--rojo);font-weight:700}
+.aniversario{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:center;background:var(--azul);color:#fff;border-radius:24px;padding:28px;margin-bottom:28px}
+.aniversario img{border-radius:16px;width:100%;height:auto;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.aniversario .fecha{background:rgba(255,255,255,.15);color:#fff}
+.aniversario h3{font-size:clamp(1.6rem,3.5vw,2.3rem);line-height:1.15;margin-bottom:10px}
+.aniversario h3 span{color:#ffc93c}
+.aniversario .anios{display:inline-block;background:var(--rojo);color:#fff;font-size:.55em;padding:4px 14px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.aniversario p{color:#d9ddf7;margin-bottom:12px}
+.aniversario .horario-esp{background:#fff;color:var(--texto);border-radius:14px;padding:14px 18px;display:inline-block}
+.aniversario .horario-esp b{color:var(--rojo)}
+@media (max-width:760px){.aniversario{grid-template-columns:1fr;text-align:center;padding:22px}.aniversario img{max-width:320px;margin:0 auto}}
 .remodelando{position:relative;border-radius:20px;padding:10px;margin-bottom:28px;background:repeating-linear-gradient(-45deg,#f5c400 0 22px,#1a1c2b 22px 44px)}
 .remodelando>div{background:#fff;border-radius:12px;padding:28px 30px;display:flex;gap:22px;align-items:center}
 .remodelando .ic{font-size:3rem;line-height:1;flex-shrink:0}
@@ -250,6 +264,7 @@ footer a:hover{color:#fff}
 </head>
 <body>
 
+<div class="aviso-especial" id="aviso-especial" hidden></div>
 <div class="aviso">🚚 Domicilios en zonas de cobertura · WhatsApp <a href="https://wa.me/573023835590" data-wa>302 383 55 90</a></div>
 
 <header>
@@ -356,6 +371,15 @@ footer a:hover{color:#fff}
       <p>Entérate de lo que pasa en la farmacia sin salir de casa.</p>
     </div>
     <!-- Para agregar una novedad, copia un bloque <div class="tarjeta">…</div> y cambia el texto -->
+    <div class="aniversario">
+      <img src="img/aniversario-9-anos.jpg" alt="¡Estamos de aniversario! Farmacia TOP cumple 9 años (2017–2026). Horario especial el domingo 22 de noviembre de 8:00 a.m. a 4:00 p.m." width="720" height="896" loading="lazy">
+      <div>
+        <span class="fecha">22/11/26 · Aniversario</span>
+        <h3>¡Estamos de aniversario! <span>9&nbsp;años</span> <small class="anios">2017 – 2026</small></h3>
+        <p>¡Gracias por confiar en nosotros! 💙 Celebramos 9 años cuidando la salud de la Loma de los Bernal y de todo Belén.</p>
+        <div class="horario-esp">⏰ <b>Horario especial:</b> domingo 22 de noviembre abrimos de <b>8:00 a.m. a 4:00 p.m.</b>, por motivo de la celebración con nuestro equipo de trabajo 🎉</div>
+      </div>
+    </div>
     <div class="remodelando" role="note">
       <div>
         <span class="ic" aria-hidden="true">🚧</span>
@@ -492,6 +516,11 @@ const HORARIO = [
   ["Viernes","08:00","21:00"],
   ["Sábado","08:00","20:00"],
 ];
+// Horarios especiales por fecha (festivos, eventos): "AAAA-MM-DD": [abre, cierra, motivo]. Usa ["","","motivo"] si cierran todo el día.
+// El aviso amarillo de arriba aparece solo desde 6 días antes hasta ese día, y luego desaparece solo.
+const HORARIO_ESPECIAL = {
+  "2026-11-22": ["08:00","16:00","Aniversario: 9 años"],
+};
 // =========================
 
 // Carga el reel de Facebook al tamaño real del recuadro (cuando se acerca a la pantalla)
@@ -510,30 +539,58 @@ document.querySelectorAll("[data-wa]").forEach(a=>{ a.href = wa(MENSAJE); a.targ
 document.querySelectorAll("[data-wa-msg]").forEach(a=>{ a.href = wa(a.dataset.waMsg); a.target="_blank"; a.rel="noopener"; });
 document.getElementById("anio").textContent = new Date().getFullYear();
 
-// Hora actual en Medellín, sin importar dónde esté el visitante
-const partes = Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Bogota",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(p=>[p.type,p.value]));
+// Hora y fecha actual en Medellín, sin importar dónde esté el visitante
+const partes = Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Bogota",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(p=>[p.type,p.value]));
 const hoy = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(partes.weekday);
 const ahora = (+partes.hour)*60 + (+partes.minute);
 const min = t => { const [h,m]=t.split(":").map(Number); return h*60+m; };
 const bonito = t => { let [h,m]=t.split(":").map(Number); const s=h>=12?"p.m.":"a.m."; h=h%12||12; return h+(m?":"+String(m).padStart(2,"0"):"")+" "+s; };
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+// Fecha (AAAA-MM-DD) dentro de "dias" días a partir de hoy
+const fechaEn = dias => { const d = new Date(Date.UTC(+partes.year, +partes.month-1, +partes.day + dias)); return d.toISOString().slice(0,10); };
+// Horario de un día de la semana (0 = domingo) en su próxima fecha, aplicando horarios especiales
+const horarioDe = i => {
+  const dias = (i - hoy + 7) % 7, fecha = fechaEn(dias), esp = HORARIO_ESPECIAL[fecha];
+  const [, a, c] = HORARIO[i];
+  return esp ? {a:esp[0], c:esp[1], motivo:esp[2], fecha, dias} : {a, c, fecha, dias};
+};
 
 const lista = document.getElementById("horario");
 [1,2,3,4,5,6,0].forEach(i=>{
-  const [d,a,c] = HORARIO[i];
+  const h = horarioDe(i);
   const li = document.createElement("li");
-  if(i===hoy) li.className="hoy";
-  li.innerHTML = `<span>${d}${i===hoy?" (hoy)":""}</span><span>${a?bonito(a)+" – "+bonito(c):"Cerrado"}</span>`;
+  li.className = (i===hoy?"hoy ":"") + (h.motivo?"especial":"");
+  const [, mm, dd] = h.fecha.split("-");
+  li.innerHTML = `<span>${HORARIO[i][0]}${i===hoy?" (hoy)":""}${h.motivo?`<small>${+dd} de ${MESES[mm-1]} · ${h.motivo}</small>`:""}</span><span>${h.a?bonito(h.a)+" – "+bonito(h.c):"Cerrado"}</span>`;
   lista.appendChild(li);
 });
 
-const [,a,c] = HORARIO[hoy];
-const abierto = a && ahora>=min(a) && ahora<min(c);
+// Aviso amarillo si hay un horario especial en los próximos 6 días
+for (let dias=0; dias<7; dias++) {
+  const f = fechaEn(dias), esp = HORARIO_ESPECIAL[f];
+  if (!esp) continue;
+  const [y, mm, dd] = f.split("-"), dia = HORARIO[(hoy+dias)%7][0];
+  const cuando = dias===0 ? "Hoy" : dias===1 ? "Mañana" : "Este";
+  const horas = esp[0] ? `abrimos de ${bonito(esp[0])} a ${bonito(esp[1])}` : "estaremos cerrados";
+  const av = document.getElementById("aviso-especial");
+  av.innerHTML = `🎉 ${esp[2]} · ${cuando} ${dia.toLowerCase()} ${+dd} de ${MESES[mm-1]} ${horas} · <a href="#novedades">Ver más</a>`;
+  av.hidden = false;
+  break;
+}
+
+const th = horarioDe(hoy);
+const abierto = th.a && ahora>=min(th.a) && ahora<min(th.c);
 const est = document.getElementById("estado");
 est.classList.add(abierto?"abierto":"cerrado");
 let texto;
-if (abierto) texto = "Abierto ahora · cierra a las " + bonito(c);
-else if (a && ahora < min(a)) texto = "Cerrado · abre hoy a las " + bonito(a);
-else { const m = HORARIO[(hoy+1)%7]; texto = "Cerrado · abre mañana a las " + bonito(m[1]); }
+if (abierto) texto = "Abierto ahora · cierra a las " + bonito(th.c) + (th.motivo?" (horario especial)":"");
+else if (th.a && ahora < min(th.a)) texto = "Cerrado · abre hoy a las " + bonito(th.a);
+else {
+  let txt = "";
+  for (let k=1; k<=7; k++) { const h = horarioDe((hoy+k)%7); if (h.a) { txt = (k===1?"mañana":HORARIO[(hoy+k)%7][0].toLowerCase()) + " a las " + bonito(h.a); break; } }
+  texto = "Cerrado · abre " + txt;
+}
 est.querySelector("span").textContent = texto;
 </script>
 </body>
