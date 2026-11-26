@@ -36,6 +36,7 @@
     {"@type": "OpeningHoursSpecification","dayOfWeek": "Saturday","opens": "08:00","closes": "20:00"},
     {"@type": "OpeningHoursSpecification","dayOfWeek": "Sunday","opens": "08:00","closes": "19:00"}
   ],
+  "paymentAccepted": "Efectivo, Nequi, Daviplata, Transferencia bancaria, Bre-B",
   "sameAs": ["https://www.instagram.com/farmaciatop/","https://www.facebook.com/FarmaciaTOP5/","https://www.youtube.com/@farmaciatop5","https://www.tiktok.com/@farmacia.top"]
 }
 </script>
@@ -149,13 +150,6 @@ section{padding:80px 0}
 .aniversario .horario-esp{background:#fff;color:var(--texto);border-radius:14px;padding:14px 18px;display:inline-block}
 .aniversario .horario-esp b{color:var(--rojo)}
 @media (max-width:760px){.aniversario{grid-template-columns:1fr;text-align:center;padding:22px}.aniversario img{max-width:320px;margin:0 auto}}
-.remodelando{position:relative;border-radius:20px;padding:10px;margin-bottom:28px;background:repeating-linear-gradient(-45deg,#f5c400 0 22px,#1a1c2b 22px 44px)}
-.remodelando>div{background:#fff;border-radius:12px;padding:28px 30px;display:flex;gap:22px;align-items:center}
-.remodelando .ic{font-size:3rem;line-height:1;flex-shrink:0}
-.remodelando h3{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2;margin-bottom:6px}
-.remodelando h3 span{color:var(--rojo)}
-.remodelando p{color:var(--suave)}
-@media (max-width:600px){.remodelando>div{flex-direction:column;text-align:center;padding:24px 18px}}
 /* Infórmate */
 .informate{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:center}
 .informate h2{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;margin:8px 0 14px}
@@ -195,6 +189,16 @@ section{padding:80px 0}
 .opinion p{margin-bottom:12px}
 .opinion small{color:var(--suave);font-weight:600}
 @media (max-width:900px){.resenas{grid-template-columns:1fr}}
+/* Formas de pago */
+.pagos{background:#fff;border:1px solid var(--borde);border-radius:22px;padding:28px 32px;display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}
+.pagos h2{font-size:1.6rem;line-height:1.2;margin-bottom:6px}
+.pagos p{color:var(--suave);font-size:.95rem}
+.medios{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.medio{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:16px 8px;border-radius:16px;background:var(--gris);font-weight:700;font-size:.95rem}
+.medio i{font-style:normal;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;color:#fff;font-weight:800}
+.medio small{font-weight:500;color:var(--suave);font-size:.78rem;line-height:1.3}
+@media (max-width:900px){.pagos{grid-template-columns:1fr;text-align:center}.medios{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:480px){.medios{grid-template-columns:1fr 1fr}.medio:last-child{grid-column:1/-1}}
 .fecha{display:inline-block;background:var(--azul-claro);color:var(--azul);font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:999px;margin-bottom:12px}
 
 /* Visítanos */
@@ -363,6 +367,24 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
+<section id="pagos" style="padding-top:0">
+  <div class="contenedor">
+    <div class="pagos">
+      <div>
+        <h2>💳 Formas de pago</h2>
+        <p>Paga como te quede más fácil, en el punto o en tu domicilio.</p>
+      </div>
+      <div class="medios">
+        <div class="medio"><i style="background:#16a34a">💵</i>Efectivo<small>En el punto o al domiciliario</small></div>
+        <div class="medio"><i style="background:#2b0a5c">N</i>Nequi<small>Te enviamos el número</small></div>
+        <div class="medio"><i style="background:#e3121b">D</i>Daviplata<small>Te enviamos el número</small></div>
+        <div class="medio"><i style="background:var(--azul)">🏦</i>Transferencia<small>Bancaria</small></div>
+        <div class="medio"><i style="background:#0f766e">B</i>Bre-B<small>Pago con llave</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="novedades" class="fondo-gris">
   <div class="contenedor">
     <div class="titulo">
@@ -378,15 +400,6 @@ footer a:hover{color:#fff}
         <h3>¡Estamos de aniversario! <span>9&nbsp;años</span> <small class="anios">2017 – 2026</small></h3>
         <p>¡Gracias por confiar en nosotros! 💙 Celebramos 9 años cuidando la salud de la Loma de los Bernal y de todo Belén.</p>
         <div class="horario-esp">⏰ <b>Horario especial:</b> domingo 22 de noviembre abrimos de <b>8:00 a.m. a 4:00 p.m.</b>, por motivo de la celebración con nuestro equipo de trabajo 🎉</div>
-      </div>
-    </div>
-    <div class="remodelando" role="note">
-      <div>
-        <span class="ic" aria-hidden="true">🚧</span>
-        <div>
-          <h3>¡Estamos <span>remodelando</span>!</h3>
-          <p>Estamos renovando Farmacia TOP para atenderte mejor. Muy pronto verás los cambios. ¡Gracias por tu paciencia!</p>
-        </div>
       </div>
     </div>
     <div class="grid g4">
@@ -479,6 +492,7 @@ footer a:hover{color:#fff}
     <details><summary>¿Hacen domicilios?</summary><p>Sí, en zonas de cobertura. Escríbenos al WhatsApp 302 383 55 90 para confirmar si llegamos a tu dirección.</p></details>
     <details><summary>¿Puedo enviar la foto de mi fórmula médica?</summary><p>Claro. Envíala por WhatsApp y te confirmamos disponibilidad y precio.</p></details>
     <details><summary>¿Tienen servicio de inyectología?</summary><p>Sí, contamos con servicio de inyectología en el punto, con personal capacitado. Ven en nuestro horario de atención.</p></details>
+    <details><summary>¿Qué formas de pago aceptan?</summary><p>Efectivo, Nequi, Daviplata, transferencia bancaria y Bre-B. Si pagas por Nequi, Daviplata, transferencia o Bre-B, te enviamos los datos por WhatsApp.</p></details>
     <details><summary>¿Qué horario tienen?</summary><p>Lunes a viernes de 8 a.m. a 9 p.m., sábados de 8 a.m. a 8 p.m. y domingos y festivos de 8 a.m. a 7 p.m.</p></details>
   </div>
 </section>
@@ -504,6 +518,8 @@ footer a:hover{color:#fff}
 
 <script>
 // ===== CONFIGURACIÓN =====
+// Estadísticas de visitas (GoatCounter). Escribe aquí tu código, por ejemplo "farmaciatop". Vacío = desactivado.
+const GOATCOUNTER = "";
 const WHATSAPP = "573023835590";
 const MENSAJE = "Hola Farmacia TOP, quiero hacer un pedido a domicilio:";
 // [día, abre, cierra] en formato 24 h. Índice 0 = domingo.
@@ -592,6 +608,24 @@ else {
   texto = "Cerrado · abre " + txt;
 }
 est.querySelector("span").textContent = texto;
+
+// Estadísticas: cuenta visitas y clics en WhatsApp, llamadas, Cómo llegar, reseñas y redes
+if (GOATCOUNTER) {
+  const g = document.createElement("script");
+  g.async = true; g.src = "https://gc.zgo.at/count.js";
+  g.dataset.goatcounter = "https://" + GOATCOUNTER + ".goatcounter.com/count";
+  document.head.appendChild(g);
+  const evento = nombre => { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: nombre, title: nombre, event: true}); };
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a) return;
+    const h = a.href || "";
+    if (h.includes("wa.me")) { const cat = a.querySelector("h3"); evento("clic-whatsapp" + (cat ? "-" + cat.textContent : "")); }
+    else if (h.startsWith("tel:")) evento("clic-llamar");
+    else if (h.includes("google.com/maps/dir")) evento("clic-como-llegar");
+    else if (h.includes("google.com/maps?cid")) evento("clic-resenas-google");
+    else { const r = h.match(/facebook|instagram|youtube|tiktok/); if (r) evento("clic-red-" + r[0]); }
+  });
+}
 </script>
 </body>
 </html>
