@@ -152,16 +152,6 @@ section{padding:80px 0}
 .aviso-especial a{text-decoration:underline}
 .horario-lista li.especial span:last-child{color:var(--rojo);font-weight:800}
 .horario-lista li small{display:block;font-size:.75rem;color:var(--rojo);font-weight:700}
-.aniversario{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:center;background:var(--azul);color:#fff;border-radius:24px;padding:28px;margin-bottom:28px}
-.aniversario img{border-radius:16px;width:100%;height:auto;box-shadow:0 14px 30px rgba(0,0,0,.25)}
-.aniversario .fecha{background:rgba(255,255,255,.15);color:#fff}
-.aniversario h3{font-size:clamp(1.6rem,3.5vw,2.3rem);line-height:1.15;margin-bottom:10px}
-.aniversario h3 span{color:#ffc93c}
-.aniversario .anios{display:inline-block;background:var(--rojo);color:#fff;font-size:.55em;padding:4px 14px;border-radius:999px;vertical-align:middle;white-space:nowrap}
-.aniversario p{color:#d9ddf7;margin-bottom:12px}
-.aniversario .horario-esp{background:#fff;color:var(--texto);border-radius:14px;padding:14px 18px;display:inline-block}
-.aniversario .horario-esp b{color:var(--rojo)}
-@media (max-width:760px){.aniversario{grid-template-columns:1fr;text-align:center;padding:22px}.aniversario img{max-width:320px;margin:0 auto}}
 /* Infórmate */
 .informate{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:center}
 .informate h2{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;margin:8px 0 14px}
@@ -405,16 +395,9 @@ footer a:hover{color:#fff}
       <p>Entérate de lo que pasa en la farmacia sin salir de casa.</p>
     </div>
     <!-- Para agregar una novedad, copia un bloque <div class="tarjeta">…</div> y cambia el texto -->
-    <div class="aniversario">
-      <img src="img/aniversario-9-anos.jpg" alt="¡Estamos de aniversario! Farmacia TOP cumple 9 años (2017–2026). Horario especial el domingo 22 de noviembre de 8:00 a.m. a 4:00 p.m." width="720" height="896" loading="lazy">
-      <div>
-        <span class="fecha">22/11/26 · Aniversario</span>
-        <h3>¡Estamos de aniversario! <span>9&nbsp;años</span> <small class="anios">2017 – 2026</small></h3>
-        <p>¡Gracias por confiar en nosotros! 💙 Celebramos 9 años cuidando la salud de la Loma de los Bernal y de todo Belén.</p>
-        <div class="horario-esp">⏰ <b>Horario especial:</b> domingo 22 de noviembre abrimos de <b>8:00 a.m. a 4:00 p.m.</b>, por motivo de la celebración con nuestro equipo de trabajo 🎉</div>
-      </div>
-    </div>
-    <div class="grid g4">
+    <div class="grid g3">
+      <div class="tarjeta"><span class="fecha">25/12/26 · Precios</span><h3>Cambios de precios</h3><p>Reajustamos algunos precios para que sean más accesibles para todos. ¡Pregúntanos por WhatsApp!</p></div>
+      <div class="tarjeta"><span class="fecha">22/11/26 · Aniversario</span><h3>¡Cumplimos 9 años!</h3><p>2017 – 2026. ¡Gracias por confiar en nosotros! 💙</p></div>
       <div class="tarjeta"><span class="fecha">17/11/26 · Sitio web</span><h3>Nuevo sitio web</h3><p>¡Nuestro sitio web ha sido remodelado y ahora es más bonito y funcional!</p></div>
       <div class="tarjeta"><span class="fecha">18/3/26 · Producto nuevo</span><h3>Bolitas de colores</h3><p>Sabrosas y deliciosas, ¡ahora en Farmacia TOP! A solo $500 c/u.</p></div>
       <div class="tarjeta"><span class="fecha">7/3/26 · Precios</span><h3>Precios más accesibles</h3><p>Reajustamos algunos precios para que sean más accesibles para todos.</p></div>
