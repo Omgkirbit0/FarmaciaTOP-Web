@@ -1,0 +1,2 @@
+# Códigos de JCDE ORION de medicamentos de venta libre, uno por línea.
+# El regente de farmacia debe revisar esta lista.

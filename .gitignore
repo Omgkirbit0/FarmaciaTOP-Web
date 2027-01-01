@@ -1,0 +1,6 @@
+# Informes de JCDE ORION: pueden traer costos o datos de clientes, y este repositorio es público
+*.xlsx
+*.xls
+*.csv
+*.pdf
+__pycache__/

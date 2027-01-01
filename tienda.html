@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tienda · Farmacia TOP</title>
+<meta name="description" content="Busca tus productos, arma tu carrito y envía tu pedido a Farmacia TOP por WhatsApp. Belén, Medellín.">
+<!-- Quitar esta línea al abrir la tienda al público -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e3121b">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/favicon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rojo:#e3121b; --rojo-osc:#b80d15; --rojo-claro:#fdecec;
+  --azul:#1d2a8f; --azul-osc:#141d66; --azul-claro:#eceefa;
+  --verde-wa:#25d366; --verde:#0b7a43; --verde-claro:#e3f7ec;
+  --texto:#1a1c2b; --suave:#5d6075; --gris:#f6f6f9; --borde:#e6e7ef; --radio:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--texto);background:var(--gris);line-height:1.5}
+body.fijo{overflow:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.contenedor{width:min(1120px,100% - 32px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;font-weight:700}
+.btn-prim{background:var(--rojo);color:#fff}.btn-prim:hover{background:var(--rojo-osc)}
+.btn-sec{background:#fff;color:var(--azul);border:2px solid var(--azul)}.btn-sec:hover{background:var(--azul-claro)}
+.btn-wa{background:#128c4a;color:#fff}.btn-wa:hover{background:#0e7a40}
+
+.ejemplo{background:#ffd34d;font-weight:700;text-align:center;padding:9px 16px;font-size:.95rem}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--borde);z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.nav .logo img{height:32px;width:auto}
+@media (max-width:400px){.nav .logo img{height:26px}}
+.nav .der{display:flex;align-items:center;gap:20px;font-weight:600;color:var(--suave)}
+.btn-carrito{white-space:nowrap;background:var(--azul);color:#fff;padding:10px 18px}
+.btn-carrito b{background:#fff;color:var(--azul);border-radius:999px;min-width:24px;padding:0 7px;text-align:center}
+
+.cabeza{background:#fff;padding:30px 0 20px;border-bottom:1px solid var(--borde)}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.2;margin-bottom:16px}
+.buscar{position:relative;max-width:640px}
+.buscar input{width:100%;height:54px;border:2px solid var(--borde);border-radius:14px;padding:0 48px 0 18px;font-size:1.05rem;background:#fff}
+.buscar input:focus{border-color:var(--azul);outline:none}
+.buscar button{position:absolute;right:5px;top:5px;width:44px;height:44px;font-size:1.3rem;color:var(--suave)}
+.filtros{display:flex;gap:8px;overflow-x:auto;padding:18px 2px 4px;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.filtros button{white-space:nowrap;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--borde);font-weight:600;background:#fff}
+.filtros button[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
+
+.barra{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 0 14px;color:var(--suave)}
+.barra .ops{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.barra label{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.barra input[type=checkbox]{width:20px;height:20px;accent-color:var(--azul)}
+.barra select{height:44px;border:1px solid var(--borde);border-radius:10px;padding:0 10px;background:#fff}
+.rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.prod{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:14px;display:flex;flex-direction:column}
+.prod .img{aspect-ratio:4/3;border-radius:10px;background:var(--gris);display:grid;place-items:center;font-size:3rem;margin-bottom:12px;overflow:hidden}
+.prod .img img{width:100%;height:100%;object-fit:contain;background:#fff}
+.prod h2{font-size:1rem;line-height:1.35;overflow-wrap:anywhere}
+.prod .lab,.prod .reg{color:var(--suave);font-size:.85rem}
+.prod .reg{font-size:.78rem;overflow-wrap:anywhere}
+.prod .rx{color:var(--azul);font-weight:700;font-size:.85rem;margin-top:4px}
+.prod .pie-p{margin-top:auto;padding-top:12px}
+.precio{font-size:1.3rem;font-weight:800;line-height:1.2}
+.disp{font-size:.85rem;font-weight:700;margin:2px 0 12px;color:var(--verde)}
+.disp.pocas{color:#8a5a00}.disp.no{color:var(--suave)}
+.prod .btn{width:100%;padding-inline:10px}
+.cant{display:flex;align-items:center;justify-content:space-between;border:2px solid var(--azul);border-radius:999px;height:48px}
+.cant button{width:46px;height:44px;font-size:1.4rem;font-weight:700;color:var(--azul)}
+.cant button:disabled{opacity:.3;cursor:default}
+.cant span{font-weight:800}
+.vacio{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:40px 24px;text-align:center}
+.vacio p{color:var(--suave);margin:6px auto 18px;max-width:460px}
+.mas{display:flex;margin:26px auto 0}
+.nota{color:var(--suave);font-size:.88rem;padding:34px 0 110px;max-width:760px}
+.nota p+p{margin-top:8px}
+
+.velo{position:fixed;inset:0;background:rgba(20,29,102,.45);z-index:80}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:#fff;z-index:90;display:flex;flex-direction:column}
+.panel>div:first-child{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--borde)}
+.panel h2{font-size:1.25rem}
+.cerrar{width:44px;height:44px;font-size:1.5rem}
+.cuerpo{flex:1;overflow-y:auto;padding:4px 20px 20px}
+.linea{display:grid;grid-template-columns:1fr auto;gap:8px 14px;padding:16px 0;border-bottom:1px solid var(--borde);align-items:center}
+.linea strong{display:block;line-height:1.35;overflow-wrap:anywhere}
+.linea small{color:var(--suave)}
+.linea .cant{width:136px;height:46px}
+.linea .sub{font-weight:800;text-align:right}
+.quitar{color:var(--rojo-osc);font-weight:600;font-size:.9rem;min-height:44px;text-align:left}
+.cambio{background:#fff6dc;border-radius:12px;padding:12px 14px;margin-top:14px;font-size:.92rem}
+.campo{display:block;margin-top:16px;font-weight:700}
+.campo input,.campo select,.campo textarea{display:block;width:100%;margin-top:6px;border:1px solid #b9bccb;border-radius:12px;padding:12px 14px;font-weight:400;background:#fff;font-size:1rem}
+.campo small{font-weight:400;color:var(--suave)}
+.campo .malo{border-color:var(--rojo);border-width:2px}
+.error{color:var(--rojo-osc);font-weight:600;font-size:.9rem;display:block;margin-top:4px}
+fieldset{border:0;margin-top:16px}legend{font-weight:700;margin-bottom:6px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dos label{border:1px solid #b9bccb;border-radius:12px;padding:12px;display:flex;gap:8px;align-items:center;font-weight:600}
+.dos label:has(:checked){border-color:var(--azul);background:var(--azul-claro)}
+.dos input{accent-color:var(--azul);width:18px;height:18px}
+.total{border-top:1px solid var(--borde);padding:14px 20px 18px}
+.total div{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:800}
+.total p{color:var(--suave);font-size:.88rem;margin-bottom:12px}
+.total .btn{width:100%}
+.flotante{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;display:none;box-shadow:0 10px 26px rgba(0,0,0,.25);justify-content:space-between}
+
+@media (max-width:1000px){.rejilla{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:720px){
+  .rejilla{grid-template-columns:1fr 1fr;gap:10px}
+  .prod{padding:10px}.prod h2{font-size:.94rem}.precio{font-size:1.15rem}
+  .prod .btn{font-size:.95rem}
+  .nav .der a{display:none}
+  .flotante{display:flex}
+}
+@media (max-width:340px){.rejilla{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ejemplo" id="ejemplo" hidden>Tienda en preparación: los productos y precios son de ejemplo.</div>
+<header>
+  <div class="contenedor nav">
+    <a href="./" class="logo" aria-label="Farmacia TOP, inicio"><img src="img/logo.png" alt="Farmacia TOP" width="256" height="36"></a>
+    <div class="der">
+      <a href="./">Inicio</a><a href="./#visitanos">Ubicación</a>
+      <button class="btn btn-carrito" data-abrir>🛒 Carrito <b data-n>0</b></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="cabeza"><div class="contenedor">
+    <h1>Arma tu pedido</h1>
+    <div class="buscar">
+      <input id="q" type="search" placeholder="Busca por nombre o marca" aria-label="Buscar productos" autocomplete="off" enterkeyhint="search">
+      <button id="limpiar" aria-label="Borrar búsqueda" hidden>×</button>
+    </div>
+    <div class="filtros" id="filtros" role="group" aria-label="Categorías"></div>
+  </div></div>
+  <div class="contenedor">
+    <div class="barra">
+      <span id="cuenta" role="status">Cargando productos…</span>
+      <div class="ops">
+        <label><input type="checkbox" id="solo"> Solo disponibles</label>
+        <label>Ordenar <select id="orden"><option value="n">Nombre</option><option value="p">Menor precio</option><option value="P">Mayor precio</option></select></label>
+      </div>
+    </div>
+    <div class="rejilla" id="rejilla"></div>
+    <div class="vacio" id="vacio" hidden></div>
+    <button class="btn btn-sec mas" id="mas" hidden>Ver más productos</button>
+    <div class="nota">
+      <p>Confirmamos disponibilidad, total y costo del domicilio por WhatsApp antes de despachar. <span id="fecha"></span></p>
+      <p>Los medicamentos con fórmula médica aparecen al buscarlos por su nombre y se entregan solo después de verificar la fórmula.</p>
+    </div>
+  </div>
+</main>
+
+<button class="btn btn-carrito flotante" id="flotante" data-abrir hidden><span>🛒 Ver carrito (<span data-n>0</span>)</span><span id="flot-total"></span></button>
+
+<div class="velo" id="velo" hidden></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-t" hidden>
+  <div><h2 id="panel-t">Tu carrito</h2><button class="cerrar" id="cerrar" aria-label="Cerrar carrito">×</button></div>
+  <div class="cuerpo">
+    <div id="cambios" class="cambio" hidden></div>
+    <div id="lineas"></div>
+    <form id="form" novalidate hidden>
+      <div id="aviso-rx" class="cambio" hidden>📄 Tu carrito tiene medicamentos con fórmula. Envía la foto de la fórmula en el mismo chat de WhatsApp.</div>
+      <fieldset><legend>¿Cómo lo recibes?</legend><div class="dos">
+        <label><input type="radio" name="entrega" value="domicilio" checked> Domicilio</label>
+        <label><input type="radio" name="entrega" value="recoger"> Recoger</label>
+      </div></fieldset>
+      <label class="campo">Nombre<input name="nombre" autocomplete="name" maxlength="80"></label>
+      <div id="dir">
+        <label class="campo">Dirección<input name="direccion" autocomplete="street-address" maxlength="160" placeholder="Calle, número y barrio"></label>
+        <label class="campo">Unidad, torre y apartamento <small>(opcional)</small><input name="unidad" maxlength="120"></label>
+      </div>
+      <label class="campo">Forma de pago<select name="pago"><option>Efectivo</option><option>Nequi</option><option>Daviplata</option><option>Transferencia bancaria</option><option>Bre-B</option></select></label>
+      <label class="campo">Nota <small>(opcional)</small><textarea name="nota" rows="2" maxlength="300"></textarea></label>
+    </form>
+  </div>
+  <div class="total" id="total" hidden>
+    <div><span>Total productos</span><span id="suma"></span></div>
+    <p id="envio"></p>
+    <button class="btn btn-wa" id="enviar">Enviar pedido por WhatsApp</button>
+  </div>
+</aside>
+
+<script>
+// ===== CONFIGURACIÓN =====
+const WHATSAPP = "573023835590";
+const GOATCOUNTER = "farmaciatop";
+const DATOS = "datos/productos.json";   // lo genera herramientas/importar_productos.py
+const CATEGORIAS = [
+  ["medicamentos","💊","Medicamentos de venta libre"],
+  ["aseo","🧼","Aseo e higiene"],
+  ["bebe","👶","Bebé"],
+  ["cosmeticos","💄","Cosméticos"],
+  ["helados","🍦","Helados"],
+  ["cargadores","🔌","Cables y cargadores"],
+  ["otros","🛍️","Otros"],
+];
+const POR_PAGINA = 24, GUARDADO = "farmaciatop-carrito";
+// =========================
+// Cada producto: c código, n nombre, l laboratorio, k categoría, p precio, m máximo por pedido (0 = agotado),
+// u 1 si quedan pocas unidades, r registro sanitario, f 1 si requiere fórmula médica, i foto
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#"+c.charCodeAt(0)+";");
+const pesos = n => "$" + Math.round(n).toLocaleString("es-CO");
+const plano = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const icono = k => (CATEGORIAS.find(c=>c[0]===k) || CATEGORIAS.at(-1))[1];
+
+let productos = [], porCodigo = new Map(), esEjemplo = false, cat = "", visibles = POR_PAGINA, listo = false;
+let carrito = {};
+try { const g = JSON.parse(localStorage.getItem(GUARDADO)); if (g && typeof g === "object" && !Array.isArray(g)) carrito = g; } catch {}
+const guardar = () => { try { localStorage.setItem(GUARDADO, JSON.stringify(carrito)); } catch {} };
+const evento = n => window.goatcounter?.count?.({path:n,title:n,event:true});
+
+function filtrar() {
+  const q = plano($("q").value).trim(), palabras = q.split(/\s+/).filter(Boolean);
+  // Resolución 1896 de 2023, art. 25: los de fórmula solo salen por búsqueda activa, nunca al navegar categorías
+  const busca = q.length >= 3;
+  const r = productos.filter(p =>
+    (p.f ? busca && !cat : !cat || p.k === cat) &&
+    (!$("solo").checked || p.m > 0) && palabras.every(w => p.t.includes(w)));
+  const o = $("orden").value;
+  return r.sort((a,b) => (b.m>0)-(a.m>0) || (o==="p" ? a.p-b.p : o==="P" ? b.p-a.p : 0) || a.n.localeCompare(b.n,"es"));
+}
+
+const controles = p => {
+  const n = carrito[p.c]?.n || 0, c = esc(p.c), nom = esc(p.n);
+  if (!p.m) return `<button class="btn btn-sec" data-pregunta="${c}">Preguntar</button>`;
+  if (!n) return `<button class="btn btn-prim" data-mas="${c}" aria-label="Agregar ${nom}">Agregar</button>`;
+  return `<div class="cant"><button data-menos="${c}" aria-label="Quitar uno de ${nom}">−</button><span>${n}</span><button data-mas="${c}" aria-label="Agregar otro de ${nom}" ${n>=p.m?"disabled":""}>+</button></div>`;
+};
+
+function pintar() {
+  if (!listo) return;
+  const r = filtrar();
+  $("limpiar").hidden = !$("q").value;
+  $("cuenta").textContent = r.length === 1 ? "1 producto" : r.length.toLocaleString("es-CO") + " productos";
+  $("rejilla").innerHTML = r.slice(0,visibles).map(p => `<article class="prod">
+    <div class="img">${p.i ? `<img src="img/productos/${encodeURIComponent(p.i)}" alt="" loading="lazy">` : `<span aria-hidden="true">${icono(p.k)}</span>`}</div>
+    <h2>${esc(p.n)}</h2>${p.l ? `<div class="lab">${esc(p.l)}</div>` : ""}${p.r ? `<div class="reg">Reg. sanitario ${esc(p.r)}</div>` : ""}
+    ${p.f ? `<div class="rx">Requiere fórmula médica</div>` : ""}
+    <div class="pie-p"><div class="precio">${pesos(p.p)}</div>
+    <div class="disp ${!p.m?"no":p.u?"pocas":""}">${!p.m?"Agotado":p.u?"Pocas unidades":"Disponible"}</div>
+    <div data-ctl="${esc(p.c)}">${controles(p)}</div></div></article>`).join("");
+  $("mas").hidden = r.length <= visibles;
+  $("vacio").hidden = r.length > 0;
+  if (!r.length) {
+    const q = $("q").value.trim();
+    $("vacio").innerHTML = `<strong>${q ? "No encontramos “"+esc(q)+"”" : "No hay productos aquí por ahora"}</strong><p>Pregúntanos por WhatsApp: puede que lo tengamos en la farmacia.</p>
+      ${cat && q ? `<button class="btn btn-sec" data-todas>Buscar en toda la tienda</button> ` : ""}<button class="btn btn-wa" data-pregunta="">Preguntar por WhatsApp</button>`;
+  }
+  $("filtros").innerHTML = [["","","Todo"], ...CATEGORIAS.filter(c => productos.some(p => p.k===c[0] && !p.f))]
+    .map(c => `<button data-cat="${c[0]}" aria-pressed="${c[0]===cat}">${c[1]} ${c[2]}</button>`).join("");
+}
+
+const enCarrito = () => Object.entries(carrito).map(([c,x]) => ({p:porCodigo.get(c), n:x.n})).filter(x => x.p);
+const suma = () => enCarrito().reduce((s,x) => s + x.p.p*x.n, 0);
+
+function pintarCarrito() {
+  const l = enCarrito(), n = l.reduce((s,x)=>s+x.n,0);
+  document.querySelectorAll("[data-n]").forEach(e => e.textContent = n);
+  $("flotante").hidden = !n; $("flot-total").textContent = pesos(suma());
+  $("form").hidden = $("total").hidden = !n;
+  $("lineas").innerHTML = n ? l.map(({p,n}) => `<div class="linea"><div><strong>${esc(p.n)}</strong><small>${pesos(p.p)} c/u${p.f?" · con fórmula":""}</small></div><div class="sub">${pesos(p.p*n)}</div>
+    <button class="quitar" data-quitar="${esc(p.c)}" aria-label="Eliminar ${esc(p.n)}">Eliminar</button>${controles(p)}</div>`).join("")
+    : `<div style="text-align:center;padding:60px 10px;color:var(--suave)"><div style="font-size:3rem">🛒</div>Tu carrito está vacío.<br>Agrega productos para armar tu pedido.</div>`;
+  $("suma").textContent = pesos(suma());
+  $("aviso-rx").hidden = !l.some(x => x.p.f);
+  document.querySelectorAll("#rejilla [data-ctl]").forEach(d => { const p = porCodigo.get(d.dataset.ctl); if (p) d.innerHTML = controles(p); });
+}
+
+function cambiar(c, d) {
+  const p = porCodigo.get(c); if (!p) return;
+  const antes = carrito[c]?.n || 0, n = Math.min(p.m, Math.max(0, antes + d));
+  if (n) carrito[c] = {n, p:p.p, nombre:p.n}; else delete carrito[c];
+  if (!antes && n) evento("tienda-agregar");
+  guardar(); pintarCarrito();
+}
+
+// Si cambió el catálogo desde la última visita, ajusta el carrito y lo avisa
+function revisarCarrito() {
+  const av = [];
+  for (const [c,x] of Object.entries(carrito)) {
+    const p = porCodigo.get(c), nom = x?.nombre || "Un producto";
+    if (!p || !p.m || !(x?.n > 0)) { delete carrito[c]; av.push(`${nom} ya no está disponible.`); continue; }
+    if (x.n > p.m) { x.n = p.m; av.push(`${nom}: dejamos ${p.m}, lo máximo por pedido.`); }
+    if (x.p !== p.p) { av.push(`${nom} ahora cuesta ${pesos(p.p)}.`); x.p = p.p; }
+  }
+  guardar();
+  $("cambios").hidden = !av.length; $("cambios").innerHTML = av.map(esc).join("<br>");
+}
+
+let volver = null;
+function abrir(si) {
+  if (si) volver = document.activeElement;
+  $("panel").hidden = $("velo").hidden = !si; document.body.classList.toggle("fijo", si);
+  if (si) $("cerrar").focus(); else volver?.focus?.();
+}
+const entrega = () => $("form").elements.entrega.value;
+function verEntrega() {
+  const dom = entrega()==="domicilio";
+  $("dir").hidden = !dom;
+  $("envio").textContent = dom ? "El costo del domicilio te lo confirmamos por WhatsApp." : "Recoges en la Cl. 9 #84A-08, Belén.";
+}
+const whats = t => window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent((esEjemplo?"[PRUEBA, no despachar] ":"")+t), "_blank", "noopener");
+
+function enviar() {
+  const f = $("form").elements, dom = entrega()==="domicilio";
+  document.querySelectorAll(".error").forEach(e=>e.remove());
+  let primero = null;
+  for (const [campo,msg,va] of [[f.nombre,"Escribe tu nombre",true],[f.direccion,"Escribe la dirección de entrega",dom]]) {
+    const mal = va && !campo.value.trim();
+    campo.classList.toggle("malo",mal); campo.setAttribute("aria-invalid",mal);
+    if (mal) { campo.insertAdjacentHTML("afterend",`<span class="error">${msg}</span>`); primero ??= campo; }
+  }
+  if (primero) return primero.focus();
+  const v = k => f[k].value.trim(), l = enCarrito();
+  const t = ["Hola Farmacia TOP, este es mi pedido de la página web:","",
+    ...l.map(({p,n}) => `• ${n} x ${p.n} (cód. ${p.c}) - ${pesos(p.p*n)}${p.f?" - CON FÓRMULA":""}`),"",
+    `*Total productos: ${pesos(suma())}*`,"",`Nombre: ${v("nombre")}`,
+    dom ? `Domicilio: ${v("direccion")}${v("unidad")?", "+v("unidad"):""}` : "Recojo en la farmacia",
+    `Pago: ${v("pago")}`, ...(v("nota")?[`Nota: ${v("nota")}`]:[]),
+    ...(l.some(x=>x.p.f)?["","Adjunto la foto de la fórmula médica."]:[])];
+  evento("tienda-pedido"); whats(t.join("\n"));
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if ("mas" in d || "menos" in d || "quitar" in d) {
+    const c = d.mas ?? d.menos ?? d.quitar, panel = !!b.closest("#panel");
+    cambiar(c, "mas" in d ? 1 : "menos" in d ? -1 : -Infinity);
+    // El botón se vuelve a dibujar: devuelve el foco al equivalente
+    const zona = panel ? $("lineas") : $("rejilla"), q = k => zona.querySelector(`[data-${k}="${CSS.escape(c)}"]:not(:disabled)`);
+    (("menos" in d ? q("menos") : null) || q("mas") || q("menos") || (panel ? $("cerrar") : null))?.focus();
+  }
+  else if ("cat" in d) { cat = d.cat; visibles = POR_PAGINA; pintar(); $("filtros").querySelector(`[data-cat="${cat}"]`).focus(); }
+  else if ("todas" in d) { cat = ""; pintar(); }
+  else if ("pregunta" in d) { const p = porCodigo.get(d.pregunta); whats(`Hola Farmacia TOP, ¿tienen disponible ${p ? p.n : $("q").value.trim() || "este producto"}?`); }
+  else if ("abrir" in d) abrir(true);
+});
+$("velo").onclick = $("cerrar").onclick = () => abrir(false);
+document.addEventListener("keydown", e => {
+  if ($("panel").hidden) return;
+  if (e.key === "Escape") return abrir(false);
+  if (e.key !== "Tab") return;
+  const f = [...$("panel").querySelectorAll("button:not(:disabled),input,select,textarea")].filter(x=>x.offsetParent);
+  if (e.shiftKey && document.activeElement===f[0]) { e.preventDefault(); f.at(-1).focus(); }
+  else if (!e.shiftKey && document.activeElement===f.at(-1)) { e.preventDefault(); f[0].focus(); }
+});
+const reiniciar = () => { visibles = POR_PAGINA; pintar(); };
+let espera; $("q").oninput = () => { clearTimeout(espera); espera = setTimeout(reiniciar,150); };
+$("limpiar").onclick = () => { $("q").value = ""; reiniciar(); $("q").focus(); };
+$("solo").onchange = $("orden").onchange = reiniciar;
+$("mas").onclick = () => { const i = visibles; visibles += POR_PAGINA; pintar(); $("rejilla").children[i]?.querySelector("button")?.focus({preventScroll:true}); };
+$("form").oninput = e => { if (e.target.classList.contains("malo")) { e.target.classList.remove("malo"); e.target.removeAttribute("aria-invalid"); e.target.parentElement.querySelector(".error")?.remove(); } };
+$("form").onchange = verEntrega; $("form").onsubmit = e => { e.preventDefault(); enviar(); };
+$("enviar").onclick = enviar;
+verEntrega();
+
+fetch(DATOS, {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  productos = d.productos.map(p => ({...p, c:String(p.c), t:plano(p.n+" "+(p.l||""))}));
+  porCodigo = new Map(productos.map(p => [p.c,p]));
+  esEjemplo = !!d.ejemplo; $("ejemplo").hidden = !esEjemplo;
+  if (d.fecha) { const [a,m,x] = d.fecha.split("-"); $("fecha").textContent = `Precios y existencias actualizados el ${+x}/${+m}/${a}.`; }
+  const pedida = new URLSearchParams(location.search).get("cat");
+  if (CATEGORIAS.some(c => c[0]===pedida)) cat = pedida;
+  listo = true; revisarCarrito(); pintar(); pintarCarrito();
+}).catch(() => {
+  $("cuenta").textContent = "";
+  $("vacio").hidden = false;
+  $("vacio").innerHTML = `<strong>No pudimos cargar los productos</strong><p>Recarga la página o haz tu pedido directamente por WhatsApp.</p><button class="btn btn-wa" data-pregunta="">Escribir por WhatsApp</button>`;
+});
+
+if (GOATCOUNTER && !/^(localhost|127\.)/.test(location.hostname)) {
+  const g = document.createElement("script"); g.async = true; g.src = "https://gc.zgo.at/count.js";
+  g.dataset.goatcounter = "https://"+GOATCOUNTER+".goatcounter.com/count"; document.head.appendChild(g);
+}
+</script>
+</body>
+</html>
