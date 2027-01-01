@@ -15,3 +15,5 @@ Sitio web de Farmacia TOP — Cl. 9 #84A-08, Belén, Medellín.
 - Medicamentos de venta libre: sus códigos van en `herramientas/venta_libre.txt`. Los demás salen como "requiere fórmula" y solo al buscarlos.
 - **No subir informes de ORION**: el repositorio es público.
 - Al abrir la tienda: importar productos reales y quitar la línea `noindex` de `tienda.html`.
+- Textos legales: `legal.html`. El pie de página se repite en `index.html`, `tienda.html` y `legal.html`; si cambias uno, cambia los tres.
+- Antes de publicar: completar lo resaltado en `legal.html` y quitar su aviso de borrador y su `noindex`.

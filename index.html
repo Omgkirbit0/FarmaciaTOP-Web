@@ -229,7 +229,7 @@ details p{color:var(--suave);margin-top:10px}
 .faq{max-width:760px;margin:0 auto}
 
 footer{background:var(--azul-osc);color:#cdd2f0;padding:52px 0 24px}
-.pie{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;margin-bottom:32px}
+.pie{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr .8fr;gap:28px;margin-bottom:32px}
 .pie .logo-pie{background:#fff;display:inline-block;padding:10px 14px;border-radius:12px;margin-bottom:14px}
 .pie .logo-pie img{height:28px}
 footer h4{color:#fff;margin-bottom:12px}
@@ -250,7 +250,7 @@ footer a:hover{color:#fff}
   .foto{max-width:460px;margin:0 auto;width:100%}
   .foto .chip{left:12px}
   .g3{grid-template-columns:1fr 1fr}
-  .pie{grid-template-columns:1fr 1fr}
+  .pie{grid-template-columns:1fr 1fr}.pie>div:first-child{grid-column:1/-1}
   .pedido{padding:36px 24px}
 }
 @media (max-width:720px){
@@ -261,7 +261,7 @@ footer a:hover{color:#fff}
   .nav .btn{display:none}
   .logo img{height:28px}
   .g3,.g4{grid-template-columns:1fr}
-  .pie{grid-template-columns:1fr}
+  .pie{grid-template-columns:1fr}.pie>div:first-child{grid-column:auto}
   section{padding:56px 0}
   .hero{padding:40px 0 56px}
   .hero-datos{gap:18px}
@@ -483,7 +483,7 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<section class="fondo-gris">
+<section class="fondo-gris" id="preguntas">
   <div class="contenedor faq">
     <div class="titulo"><small>Preguntas frecuentes</small><h2>¿Tienes dudas?</h2></div>
     <details><summary>¿Hacen domicilios?</summary><p>Sí, en zonas de cobertura. Escríbenos al WhatsApp 302 383 55 90 para confirmar si llegamos a tu dirección.</p></details>
@@ -500,12 +500,14 @@ footer a:hover{color:#fff}
     <div class="pie">
       <div>
         <span class="logo-pie"><img src="img/logo.png" alt="Farmacia TOP"></span>
-        <p>¡Estamos para servirle!<br>Cl. 9 #84A-08, Belén, Medellín<br>WhatsApp 302 383 55 90 · Fijo (604) 322 10 90</p>
+        <p>¡Estamos para servirle!<br>DISTRIBUIDORA TOP 5 SAS<br>NIT 901125862-8<br>Cl. 9 #84A-08, Belén, Medellín</p>
       </div>
-      <div><h4>Sitio</h4><ul><li><a href="tienda.html">Tienda</a></li><li><a href="#categorias">Productos</a></li><li><a href="#inyectologia">Inyectología</a></li><li><a href="#pedidos">Domicilios</a></li><li><a href="#novedades">Novedades</a></li><li><a href="#informate">Infórmate</a></li><li><a href="#resenas">Reséñanos</a></li><li><a href="#visitanos">Ubicación</a></li></ul></div>
-      <div><h4>Síguenos</h4><ul><li><a href="https://www.instagram.com/farmaciatop/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/FarmaciaTOP5/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/@farmaciatop5" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.tiktok.com/@farmacia.top" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+      <div><h4>Enlaces de interés</h4><ul><li><a href="legal.html#como-comprar">Cómo comprar</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li><li><a href="legal.html#terminos">Términos y condiciones</a></li><li><a href="legal.html#devoluciones">Cambios y devoluciones</a></li><li><a href="legal.html#privacidad">Política de privacidad</a></li><li><a href="legal.html#medicamentos">Uso seguro de medicamentos</a></li></ul></div>
+      <div><h4>Entidades de control</h4><ul><li><a href="https://www.sic.gov.co" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a></li><li><a href="https://www.invima.gov.co" target="_blank" rel="noopener">Invima</a></li><li><a href="https://www.antioquia.gov.co" target="_blank" rel="noopener">Secretaría de Salud de Antioquia</a></li></ul></div>
+      <div><h4>Contáctanos</h4><ul><li><a href="https://wa.me/573023835590" target="_blank" rel="noopener">WhatsApp 302 383 55 90</a></li><li><a href="tel:+576043221090">Fijo (604) 322 10 90</a></li><li><a href="legal.html#pqrs">Peticiones, quejas y reclamos</a></li></ul></div>
+      <div><h4>Farmacia TOP</h4><ul><li><a href="tienda.html">Tienda</a></li><li><a href="#inyectologia">Inyectología</a></li><li><a href="#visitanos">Horario y ubicación</a></li><li><a href="https://www.instagram.com/farmaciatop/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/FarmaciaTOP5/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/@farmaciatop5" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.tiktok.com/@farmacia.top" target="_blank" rel="noopener">TikTok</a></li></ul></div>
     </div>
-    <div class="legal">© <span id="anio">2026</span> Farmacia TOP · Medellín, Colombia</div>
+    <div class="legal">© <span id="anio">2027</span> Farmacia TOP · Medellín, Colombia</div>
   </div>
 </footer>
 

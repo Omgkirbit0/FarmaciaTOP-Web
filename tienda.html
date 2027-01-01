@@ -80,7 +80,7 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.2;margin-bottom:16px}
 .vacio{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:40px 24px;text-align:center}
 .vacio p{color:var(--suave);margin:6px auto 18px;max-width:460px}
 .mas{display:flex;margin:26px auto 0}
-.nota{color:var(--suave);font-size:.88rem;padding:34px 0 110px;max-width:760px}
+.nota{color:var(--suave);font-size:.88rem;padding:34px 0 50px;max-width:760px}
 .nota p+p{margin-top:8px}
 
 .velo{position:fixed;inset:0;background:rgba(20,29,102,.45);z-index:80}
@@ -121,6 +121,20 @@ fieldset{border:0;margin-top:16px}legend{font-weight:700;margin-bottom:6px}
   .flotante{display:flex}
 }
 @media (max-width:340px){.rejilla{grid-template-columns:1fr}}
+footer{background:#141d66;color:#cdd2f0;padding:52px 0 24px}
+.pie{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr .8fr;gap:28px;margin-bottom:32px}
+.pie .logo-pie{background:#fff;display:inline-block;padding:10px 14px;border-radius:12px;margin-bottom:14px}
+.pie .logo-pie img{height:28px;width:auto}
+footer h4{color:#fff;margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:#fff;text-decoration:underline}
+.legal{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:.85rem;text-align:center}
+@media (max-width:900px){.pie{grid-template-columns:1fr 1fr}.pie>div:first-child{grid-column:1/-1}}
+@media (max-width:480px){.pie{grid-template-columns:1fr}}
+.acepto{display:flex;gap:10px;margin-top:18px;font-size:.92rem;align-items:flex-start}
+.acepto input{width:22px;height:22px;flex-shrink:0;accent-color:var(--azul)}
+.acepto a{color:var(--azul);font-weight:700;text-decoration:underline}
+@media (max-width:720px){footer{padding-bottom:96px}}
 </style>
 </head>
 <body>
@@ -162,6 +176,22 @@ fieldset{border:0;margin-top:16px}legend{font-weight:700;margin-bottom:6px}
   </div>
 </main>
 
+<footer>
+  <div class="contenedor">
+    <div class="pie">
+      <div>
+        <span class="logo-pie"><img src="img/logo.png" alt="Farmacia TOP"></span>
+        <p>¡Estamos para servirle!<br>DISTRIBUIDORA TOP 5 SAS<br>NIT 901125862-8<br>Cl. 9 #84A-08, Belén, Medellín</p>
+      </div>
+      <div><h4>Enlaces de interés</h4><ul><li><a href="legal.html#como-comprar">Cómo comprar</a></li><li><a href="./#preguntas">Preguntas frecuentes</a></li><li><a href="legal.html#terminos">Términos y condiciones</a></li><li><a href="legal.html#devoluciones">Cambios y devoluciones</a></li><li><a href="legal.html#privacidad">Política de privacidad</a></li><li><a href="legal.html#medicamentos">Uso seguro de medicamentos</a></li></ul></div>
+      <div><h4>Entidades de control</h4><ul><li><a href="https://www.sic.gov.co" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a></li><li><a href="https://www.invima.gov.co" target="_blank" rel="noopener">Invima</a></li><li><a href="https://www.antioquia.gov.co" target="_blank" rel="noopener">Secretaría de Salud de Antioquia</a></li></ul></div>
+      <div><h4>Contáctanos</h4><ul><li><a href="https://wa.me/573023835590" target="_blank" rel="noopener">WhatsApp 302 383 55 90</a></li><li><a href="tel:+576043221090">Fijo (604) 322 10 90</a></li><li><a href="legal.html#pqrs">Peticiones, quejas y reclamos</a></li></ul></div>
+      <div><h4>Farmacia TOP</h4><ul><li><a href="tienda.html">Tienda</a></li><li><a href="./#inyectologia">Inyectología</a></li><li><a href="./#visitanos">Horario y ubicación</a></li><li><a href="https://www.instagram.com/farmaciatop/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/FarmaciaTOP5/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/@farmaciatop5" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.tiktok.com/@farmacia.top" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+    </div>
+    <div class="legal">© <span id="anio">2027</span> Farmacia TOP · Medellín, Colombia</div>
+  </div>
+</footer>
+
 <button class="btn btn-carrito flotante" id="flotante" data-abrir hidden><span>🛒 Ver carrito (<span data-n>0</span>)</span><span id="flot-total"></span></button>
 
 <div class="velo" id="velo" hidden></div>
@@ -183,6 +213,7 @@ fieldset{border:0;margin-top:16px}legend{font-weight:700;margin-bottom:6px}
       </div>
       <label class="campo">Forma de pago<select name="pago"><option>Efectivo</option><option>Nequi</option><option>Daviplata</option><option>Transferencia bancaria</option><option>Bre-B</option></select></label>
       <label class="campo">Nota <small>(opcional)</small><textarea name="nota" rows="2" maxlength="300"></textarea></label>
+      <div><label class="acepto"><input type="checkbox" name="acepto"><span>Soy mayor de edad, acepto los <a href="legal.html#terminos" target="_blank">términos</a> y autorizo el uso de mis datos para este pedido según la <a href="legal.html#privacidad" target="_blank">política de privacidad</a>.</span></label></div>
     </form>
   </div>
   <div class="total" id="total" hidden>
@@ -324,6 +355,10 @@ function enviar() {
     campo.classList.toggle("malo",mal); campo.setAttribute("aria-invalid",mal);
     if (mal) { campo.insertAdjacentHTML("afterend",`<span class="error">${msg}</span>`); primero ??= campo; }
   }
+  if (!f.acepto.checked) {
+    f.acepto.closest("div").insertAdjacentHTML("beforeend",`<span class="error">Marca esta casilla para enviar el pedido</span>`);
+    f.acepto.classList.add("malo"); primero ??= f.acepto;
+  }
   if (primero) return primero.focus();
   const v = k => f[k].value.trim(), l = enCarrito();
   const t = ["Hola Farmacia TOP, este es mi pedido de la página web:","",
@@ -331,7 +366,8 @@ function enviar() {
     `*Total productos: ${pesos(suma())}*`,"",`Nombre: ${v("nombre")}`,
     dom ? `Domicilio: ${v("direccion")}${v("unidad")?", "+v("unidad"):""}` : "Recojo en la farmacia",
     `Pago: ${v("pago")}`, ...(v("nota")?[`Nota: ${v("nota")}`]:[]),
-    ...(l.some(x=>x.p.f)?["","Adjunto la foto de la fórmula médica."]:[])];
+    ...(l.some(x=>x.p.f)?["","Adjunto la foto de la fórmula médica."]:[]),
+    "","Acepté los términos y la política de privacidad en la página."];
   evento("tienda-pedido"); whats(t.join("\n"));
 }
 
@@ -364,7 +400,7 @@ let espera; $("q").oninput = () => { clearTimeout(espera); espera = setTimeout(r
 $("limpiar").onclick = () => { $("q").value = ""; reiniciar(); $("q").focus(); };
 $("solo").onchange = $("orden").onchange = reiniciar;
 $("mas").onclick = () => { const i = visibles; visibles += POR_PAGINA; pintar(); $("rejilla").children[i]?.querySelector("button")?.focus({preventScroll:true}); };
-$("form").oninput = e => { if (e.target.classList.contains("malo")) { e.target.classList.remove("malo"); e.target.removeAttribute("aria-invalid"); e.target.parentElement.querySelector(".error")?.remove(); } };
+$("form").oninput = e => { if (e.target.classList.contains("malo")) { e.target.classList.remove("malo"); e.target.removeAttribute("aria-invalid"); e.target.closest(".campo,div").querySelector(".error")?.remove(); } };
 $("form").onchange = verEntrega; $("form").onsubmit = e => { e.preventDefault(); enviar(); };
 $("enviar").onclick = enviar;
 verEntrega();
@@ -383,6 +419,7 @@ fetch(DATOS, {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error(r.status
   $("vacio").innerHTML = `<strong>No pudimos cargar los productos</strong><p>Recarga la página o haz tu pedido directamente por WhatsApp.</p><button class="btn btn-wa" data-pregunta="">Escribir por WhatsApp</button>`;
 });
 
+$("anio").textContent = new Date().getFullYear();
 if (GOATCOUNTER && !/^(localhost|127\.)/.test(location.hostname)) {
   const g = document.createElement("script"); g.async = true; g.src = "https://gc.zgo.at/count.js";
   g.dataset.goatcounter = "https://"+GOATCOUNTER+".goatcounter.com/count"; document.head.appendChild(g);
